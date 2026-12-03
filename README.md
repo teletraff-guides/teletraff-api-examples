@@ -93,7 +93,7 @@ A cold message (first contact, or the account wrote last) waits for the pause an
 
 ## Webhooks instead of polling
 
-`POST /webhooks` registers an endpoint, up to 5 per workspace. Events: `message.received`, `message.sent`, `message.failed`, `account.limited`, `webhook.test`. Delivery is at least once, so deduplicate by the `X-TeleTraff-Delivery` header. Verify `X-TeleTraff-Signature`, an HMAC-SHA256 of `"<timestamp>.<raw body>"`. A ready receiver is in [`examples/python/webhook_receiver.py`](examples/python/webhook_receiver.py).
+`POST /webhooks` registers an endpoint, up to 5 per workspace. Events: `message.received`, `message.sent`, `message.failed`, `account.limited`, `account.messaging_limited`, `account.frozen`, `account.session_stopped`, `account.proxy_failed`, `account.connection_lost`, `webhook.test`. Delivery is at least once, so deduplicate by the `X-TeleTraff-Delivery` header. Verify `X-TeleTraff-Signature`, an HMAC-SHA256 of `"<timestamp>.<raw body>"`, and reject a timestamp more than 300 seconds from your clock. Answer any 2xx within 10 seconds; failed deliveries are retried. A ready receiver is in [`examples/python/webhook_receiver.py`](examples/python/webhook_receiver.py).
 
 ## Module jobs
 

@@ -41,6 +41,8 @@ if __name__ == "__main__":
     preview = start(module, inputs, dry_run=True)
     print("dry run:", json.dumps(preview, indent=2, ensure_ascii=False))
     if input("Start for real? [y/N] ").lower() == "y":
-        job = start(module, inputs, dry_run=False)
-        print("job:", job)
+        started = start(module, inputs, dry_run=False)
+        # The answer is {created, job, warnings}: the id lives in the nested `job`.
+        job = started["job"]
+        print("created:", started["created"], "warnings:", started.get("warnings"))
         print("final:", json.dumps(follow(job["id"]), indent=2, ensure_ascii=False))
